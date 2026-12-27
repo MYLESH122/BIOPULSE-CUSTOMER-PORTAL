@@ -12,10 +12,14 @@ validateEnv();
 const app = express();
 app.set('trust proxy', 1);
 
-const allowedOrigins = env.corsOrigin
-  .split(',')
-  .map(o => o.trim())
-  .filter(Boolean);
+const allowedOrigins = new Set(
+  [
+    ...env.corsOrigin.split(',').map(o => o.trim()),
+    process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : '',
+    process.env.VERCEL_BRANCH_URL ? `https://${process.env.VERCEL_BRANCH_URL}` : '',
+    process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : '',
+  ].filter(Boolean)
+);
 
 app.use(
   helmet({
@@ -28,7 +32,7 @@ app.use(
   cors({
     origin(origin, cb) {
       if (!origin) return cb(null, true);
-      if (allowedOrigins.includes('*') || allowedOrigins.includes(origin)) {
+      if (allowedOrigins.has('*') || allowedOrigins.has(origin)) {
         return cb(null, true);
       }
       return cb(new Error('Not allowed by CORS'));
