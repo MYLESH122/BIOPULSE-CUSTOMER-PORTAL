@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="BioPulse — Bridging compassionate clinical care, biomedical sensor engineering, and responsible artificial intelligence.">
+  <meta name="theme-color" content="#105688">
+  <meta property="og:title" content="BioPulse — Healthcare &amp; AI">
+  <meta property="og:description" content="Engineering a Healthier Tomorrow. Bridging compassionate clinical care, biomedical sensor engineering, and responsible artificial intelligence.">
+  <meta property="og:type" content="website">
+  <!-- Set this to your deployed backend URL when hosting frontend separately on Netlify -->
+  <meta name="biopulse-api-base" content="">
+  <title>BioPulse — Healthcare &amp; AI</title>
+  <link rel="icon" type="image/jpeg" href="/assets/biopulse-logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <!-- LIVE ANNOUNCEMENT BANNER (Controlled by Super Admin Portal) -->
+  <div class="announcement-bar" id="announcementBar" style="display:none;"></div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container">
+      <div class="nav-wrap">
+        <a href="#home" class="brand">
+          <div class="logo-mark">
+            <img id="headerLogoImg" src="/assets/biopulse-logo.jpg" alt="BioPulse logo">
+          </div>
+          <div class="brand-text">
+            <strong>BioPulse</strong>
+            <span>Healthcare &amp; AI</span>
+          </div>
+        </a>
+
+        <nav class="desktop-nav">
+          <a href="#about">About</a>
+          <a href="#vision">Vision</a>
+          <a href="#innovations">Innovations</a>
+          <a href="#team">Team</a>
+          <a href="#achievements">Milestones</a>
+          <a href="#contact">Contact</a>
+          <button class="nav-portal-btn" id="openAccountHeader" type="button">Sign In</button>
+        </nav>
+
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileMenu">☰</button>
+      </div>
+
+      <div class="mobile-menu" id="mobileMenu">
+        <a href="#about">About BioPulse</a>
+        <a href="#vision">Vision &amp; Mission</a>
+        <a href="#innovations">Innovations</a>
+        <a href="#team">Leadership &amp; Team</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#contact">Contact Us</a>
+        <a href="#portal" id="openAccountMobile">Portal Login / Account</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main id="home" class="hero">
+    <div class="container">
+      <div class="hero-logo-wrap">
+        <img class="hero-logo" id="heroBannerImg" src="/assets/hero-logo.jpg" alt="BioPulse — Pulse of Innovation, Future of Technology">
+      </div>
+
+      <h1 id="heroHeadline">Engineering a Healthier Tomorrow.</h1>
+      <p class="lead" id="heroLead">Loading latest BioPulse details...</p>
+
+      <div class="hero-actions">
+        <a href="#innovations" class="btn btn-primary" id="heroCtaPrimary">Explore Innovations</a>
+        <a href="#contact" class="btn btn-outline" id="heroCtaSecondary">Partner With Us</a>
+      </div>
+
+      <div class="public-stats-row" id="publicStatsRow" style="display:none;"></div>
+
+      <div class="ecg-wrap" aria-hidden="true">
+        <svg viewBox="0 0 900 54" preserveAspectRatio="none" width="100%" height="54">
+          <path class="ecg-path" d="M0,32 L260,32 L285,32 L298,16 L312,46 L328,8 L344,44 L356,28 L372,32 L580,32 L605,32 L618,18 L632,45 L648,10 L664,43 L676,29 L692,32 L900,32"></path>
+        </svg>
+      </div>
+
+      <div class="hero-badges">
+        <span class="badge-chip">Artificial Intelligence</span>
+        <span class="badge-chip">Biomedical Engineering</span>
+        <span class="badge-chip">Research-Driven</span>
+      </div>
+
+      <div class="quote-banner">
+        <blockquote id="heroQuote">“Precision engineering meets compassionate care.”</blockquote>
+        <cite id="heroQuoteAuthor">— BioPulse Research Philosophy</cite>
+      </div>
+    </div>
+  </main>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-eyebrow">About BioPulse</span>
+        <h2 id="aboutSectionTitle">Advancing Precision Healthcare Through Research &amp; Engineering</h2>
+        <p id="aboutSectionSubtitle">Combining applied AI, embedded biomedical systems, and software innovation to address real-world healthcare challenges.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">01</div>
+          <h3 id="about1Title">Our Background</h3>
+          <p id="about1Desc">Loading...</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">02</div>
+          <h3 id="about2Title">What We Do</h3>
+          <p id="about2Desc">Loading...</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">03</div>
+          <h3 id="about3Title">Core Objectives</h3>
+          <p id="about3Desc">Loading...</p>
+        </div>
+      </div>
+
+      <div class="hub-bar">
+        <div>
+          <h3>Regional Innovation Hub</h3>
+          <p id="hubDesc">Loading...</p>
+        </div>
+        <span class="hub-tag" id="hubBadge">Tamil Nadu, India</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISION & MISSION -->
+  <section id="vision" class="alt">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-eyebrow">Purpose &amp; Direction</span>
+        <h2>Vision, Mission &amp; Core Values</h2>
+        <p>Guided by scientific integrity, human-centered biomedical engineering, and responsible artificial intelligence.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-icon">✦</div>
+          <h3>Our Vision</h3>
+          <p id="visionText">Loading...</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">◈</div>
+          <h3>Our Mission</h3>
+          <p id="missionText">Loading...</p>
+        </div>
+      </div>
+
+      <!-- Science, Tech & Healthcare Quote Rotator -->
+      <div class="carousel-box" aria-live="polite">
+        <div class="carousel-theme" id="valTheme">BioPulse</div>
+        <div class="carousel-mark">“</div>
+        <p class="carousel-quote" id="valQuote">Loading quotes...</p>
+        <div class="carousel-author" id="valAuthor">BioPulse</div>
+        <div class="carousel-controls">
+          <button class="circle-btn" id="prevQuote" type="button" aria-label="Previous quote">‹</button>
+          <span class="carousel-counter" id="quoteCounter">0 / 0</span>
+          <button class="circle-btn" id="nextQuote" type="button" aria-label="Next quote">›</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INNOVATIONS -->
+  <section id="innovations">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-eyebrow">Products &amp; Innovations</span>
+        <h2>Healthcare Technology Concepts</h2>
+        <p>Exploring intelligent software, non-invasive diagnostics concepts, and connected emergency systems.</p>
+      </div>
+
+      <div class="disclosure">
+        <strong>Concept &amp; R&amp;D Disclosure:</strong> The initiatives presented below are early-stage sample
+        concepts created to illustrate BioPulse's research direction. They are not clinically validated,
+        regulator-approved, or commercially available medical products.
+      </div>
+
+      <div class="search-row">
+        <input type="search" id="innovationSearch" class="search-input" placeholder="Search innovations by title, description, or tag..." aria-label="Search innovations">
+      </div>
+
+      <div class="grid-2" id="innovationsGrid">
+        <div class="card empty-state"><p>Loading innovations from database...</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PILLARS -->
+  <section class="alt">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-eyebrow">Research &amp; Development</span>
+        <h2>Multidisciplinary Innovation Pillars</h2>
+        <p>Our R&amp;D framework integrates clinical insight, sensor engineering, and responsible AI modeling.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Applied AI &amp; Diagnostics</h3>
+          <p>Machine learning pipelines focused on transparent predictions, interpretability, and practical decision support.</p>
+        </div>
+        <div class="card">
+          <h3>Biomedical Hardware &amp; IoT</h3>
+          <p>Low-power embedded architectures and sensor arrays built for continuous, non-invasive physiological monitoring.</p>
+        </div>
+        <div class="card">
+          <h3>Connected Health Platforms</h3>
+          <p>Modern web and mobile applications prioritizing clean UX, speed, and accessibility across devices.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section id="team">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-eyebrow">Leadership &amp; Engineering</span>
+        <h2>Our Team</h2>
+        <p id="teamSectionSubtitle">Founders, biomedical researchers, and software engineers committed to engineering a healthier tomorrow.</p>
+      </div>
+
+      <div class="filter-row" id="teamFilters">
+        <button class="filter-btn active" data-filter="all" type="button">All Members</button>
+        <button class="filter-btn" data-filter="Founder" type="button">Founder &amp; Chairman</button>
+        <button class="filter-btn" data-filter="Co-founder" type="button">Co-Chairman</button>
+        <button class="filter-btn" data-filter="CEO" type="button">CEO</button>
+        <button class="filter-btn" data-filter="Research" type="button">Research Team</button>
+        <button class="filter-btn" data-filter="Developers" type="button">Developers</button>
+      </div>
+
+      <div class="search-row">
+        <input type="search" id="teamSearch" class="search-input" placeholder="Search team members by name, role, or bio..." aria-label="Search team members">
+      </div>
+
+      <div class="grid-3" id="teamGrid">
+        <div class="card empty-state"><p>Loading team members from database...</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACHIEVEMENTS -->
+  <section id="achievements" class="alt">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-eyebrow">Milestones &amp; Recognition</span>
+        <h2>Achievements &amp; Certifications</h2>
+        <p>Tracking BioPulse's research milestones, prototype validations, certifications, and awards.</p>
+      </div>
+
+      <div class="search-row">
+        <input type="search" id="achievementSearch" class="search-input" placeholder="Search achievements or certifications..." aria-label="Search achievements">
+      </div>
+
+      <div class="grid-3" id="achievementsGrid">
+        <div class="card empty-state"><p>Loading achievements from database...</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EVENTS (shown automatically when published events exist) -->
+  <section id="events" style="display:none;">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-eyebrow">Events &amp; Workshops</span>
+        <h2>Upcoming &amp; Past Events</h2>
+        <p>Workshops, hackathons, research showcases, and community health initiatives.</p>
+      </div>
+      <div class="grid-3" id="eventsGrid"></div>
+    </div>
+  </section>
+
+  <!-- GALLERY (shown automatically when published images exist) -->
+  <section id="gallery" class="alt" style="display:none;">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-eyebrow">Media Gallery</span>
+        <h2>Moments &amp; Prototypes</h2>
+        <p>Photos from BioPulse labs, exhibitions, and team milestones.</p>
+      </div>
+      <div class="gallery-pub-grid" id="publicGalleryGrid"></div>
+    </div>
+  </section>
+
+  <!-- PUBLIC DOCUMENTS (shown automatically when public documents exist) -->
+  <section id="documents" style="display:none;">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-eyebrow">Resources</span>
+        <h2>Publications &amp; Downloads</h2>
+        <p>Public whitepapers, concept decks, and research documentation from BioPulse.</p>
+      </div>
+      <div class="grid-3" id="publicDocsGrid"></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-eyebrow">Get In Touch</span>
+        <h2>Contact BioPulse</h2>
+        <p>Connect with our team for research collaborations, technology partnerships, or general inquiries.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Connect With Us</h3>
+          <p style="margin-top:6px;">Reach out directly via email or follow our latest updates on Instagram.</p>
+          <div class="contact-info-list">
+            <div class="contact-item">
+              <div class="card-icon" style="margin:0;">✉</div>
+              <div>
+                <strong>Official Email</strong>
+                <a id="contactEmailLink" href="mailto:biopulse23112026@gmail.com">biopulse23112026@gmail.com</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="card-icon" style="margin:0;">◎</div>
+              <div>
+                <strong>Instagram</strong>
+                <a id="contactInstaLink" href="https://www.instagram.com/bio__pulse" target="_blank" rel="noopener noreferrer">@bio__pulse</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="card-icon" style="margin:0;">⌖</div>
+              <div>
+                <strong>Headquarters</strong>
+                <span id="contactLocationText">Erode, Tamil Nadu, India</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Send a Message</h3>
+          <div class="success-msg" id="contactSuccess" style="margin-top:12px;"></div>
+          <div class="error-msg" id="contactError" style="margin-top:12px;"></div>
+          <form id="contactForm" style="margin-top:16px;">
+            <div class="field">
+              <label for="cName">Full Name *</label>
+              <input id="cName" type="text" required placeholder="Your full name">
+            </div>
+            <div class="field">
+              <label for="cEmail">Email Address *</label>
+              <input id="cEmail" type="email" required placeholder="you@example.com">
+            </div>
+            <div class="field">
+              <label for="cSubject">Subject *</label>
+              <input id="cSubject" type="text" required placeholder="Partnership / Project Inquiry">
+            </div>
+            <div class="field">
+              <label for="cMessage">Message *</label>
+              <textarea id="cMessage" required placeholder="Write your message for the BioPulse team..."></textarea>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="contactSubmitBtn">Send Message</button>
+              <button type="button" class="btn btn-outline" id="copyInquiryBtn">Copy Inquiry</button>
+              <button type="button" class="btn btn-outline" id="openMailtoBtn">Email App</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand" style="margin-bottom:14px;">
+            <div class="logo-mark">
+              <img id="footerLogoImg" src="/assets/biopulse-logo.jpg" alt="BioPulse logo">
+            </div>
+            <div class="brand-text">
+              <strong style="color:#FFFFFF;">BioPulse</strong>
+              <span style="color:rgba(255,255,255,0.9);">Healthcare &amp; AI</span>
+            </div>
+          </div>
+          <p style="font-size:0.9rem; color:#FFFFFF;" id="footerTagline">Engineering a Healthier Tomorrow.</p>
+          <p style="font-size:0.84rem; color:rgba(255,255,255,0.82); margin-top:6px;" id="footerLocationText">Erode, Tamil Nadu, India</p>
+        </div>
+
+        <div>
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="#about">About BioPulse</a></li>
+            <li><a href="#vision">Vision &amp; Mission</a></li>
+            <li><a href="#innovations">Innovations</a></li>
+            <li><a href="#team">Our Team</a></li>
+            <li><a href="#achievements">Milestones</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Focus Areas</h4>
+          <ul>
+            <li><a href="#innovations">Artificial Intelligence</a></li>
+            <li><a href="#innovations">Biomedical Engineering</a></li>
+            <li><a href="#innovations">Healthcare Technology</a></li>
+            <li><a href="#innovations">Smart Systems</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Administration</h4>
+          <ul>
+            <li id="officialPortalFooterItem" style="display:none; margin-bottom:4px;">
+              <a id="officialPortalFooterLink" class="official-portal-btn" href="#" target="_blank" rel="noopener noreferrer">BioPulse Official Portal ↗</a>
+            </li>
+            <li><a href="/admin">Super Admin Portal ↗</a></li>
+            <li><button class="link-btn" id="openAdminFooter" type="button">Member / Quick Login</button></li>
+            <li><span style="font-size:0.82rem; color:rgba(255,255,255,0.78);" id="footerDbStatus"><span class="db-status-dot"></span>Connected to Supabase DB</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span id="footerCopyright">© BioPulse. All rights reserved.</span>
+        <span id="footerDisclaimer">Sample concepts shown are for R&amp;D illustration only.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- AUTH, MEMBER PROFILE & ADMIN DASHBOARD MODAL -->
+  <div class="modal-backdrop" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminTitle" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h3 id="adminTitle" style="font-family:'Inter',sans-serif; font-size:1.25rem;">BioPulse Portal</h3>
+          <p style="font-size:0.84rem; color:var(--text-muted);" id="adminSub">Sign in or create an account with Supabase Authentication.</p>
+        </div>
+        <button class="close-btn" id="closeAdmin" type="button" aria-label="Close modal">✕</button>
+      </div>
+
+      <!-- AUTH VIEW (Login / Register) -->
+      <div id="adminLoginView" class="login-box" style="display:none;">
+        <div class="auth-switch" role="tablist">
+          <button type="button" class="auth-switch-btn active" id="authTabLogin">Sign In</button>
+          <button type="button" class="auth-switch-btn" id="authTabRegister">Create Account</button>
+        </div>
+
+        <div class="error-msg" id="loginError"></div>
+        <div class="success-msg" id="loginSuccess"></div>
+
+        <form id="loginForm">
+          <div class="field">
+            <label for="adminEmail">Email Address</label>
+            <input id="adminEmail" type="email" required placeholder="you@example.com" autocomplete="email">
+          </div>
+          <div class="field">
+            <label for="adminPass">Password</label>
+            <input id="adminPass" type="password" required placeholder="Enter your password" autocomplete="current-password">
+          </div>
+          <button type="submit" class="btn btn-primary" id="loginSubmitBtn" style="width:100%;">Sign In</button>
+        </form>
+
+        <form id="registerForm" style="display:none;">
+          <div class="field">
+            <label for="regName">Full Name *</label>
+            <input id="regName" type="text" required placeholder="Your full name" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="regEmail">Email Address *</label>
+            <input id="regEmail" type="email" required placeholder="you@example.com" autocomplete="email">
+          </div>
+          <div class="field">
+            <label for="regPass">Password * (min 6 chars)</label>
+            <input id="regPass" type="password" required minlength="6" placeholder="Create a strong password" autocomplete="new-password">
+          </div>
+          <button type="submit" class="btn btn-teal" id="registerSubmitBtn" style="width:100%;">Create Account</button>
+        </form>
+
+        <p style="font-size:0.78rem; color:var(--text-muted); margin-top:14px; text-align:center;">
+          Secured by Supabase Authentication &amp; PostgreSQL Row Level Security.
+        </p>
+      </div>
+
+      <!-- MEMBER VIEW (Signed-in non-admin users) -->
+      <div id="memberDashboardView" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+          <span class="member-badge" id="memberRoleBadge">Member Account</span>
+          <button class="btn btn-outline" id="memberLogoutBtn" type="button" style="padding:7px 16px; font-size:0.82rem;">Logout</button>
+        </div>
+
+        <div class="demo-note">
+          <strong>Account Access:</strong> You are signed in as a standard member. Only approved administrators can edit public website content. You can update your profile and view messages you have submitted below.
+        </div>
+
+        <div class="admin-box">
+          <h4>My Profile</h4>
+          <form id="memberProfileForm">
+            <div class="grid-2" style="gap:12px;">
+              <div class="field">
+                <label for="mpName">Full Name *</label>
+                <input id="mpName" type="text" required>
+              </div>
+              <div class="field">
+                <label for="mpPhone">Phone</label>
+                <input id="mpPhone" type="text" placeholder="Optional phone number">
+              </div>
+            </div>
+            <div class="field">
+              <label for="mpDepartment">Department / Focus Area</label>
+              <input id="mpDepartment" type="text" placeholder="e.g. Biomedical Engineering">
+            </div>
+            <div class="field">
+              <label for="mpIntro">Short Introduction</label>
+              <textarea id="mpIntro" style="min-height:70px;" placeholder="Tell the team about your interests..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-teal" style="padding:9px 18px; font-size:0.85rem;">Save Profile</button>
+          </form>
+        </div>
+
+        <div class="admin-box">
+          <h4>My Submitted Inquiries</h4>
+          <div class="admin-list" id="myInquiriesList">
+            <p style="font-size:0.85rem; color:var(--text-muted);">No inquiries submitted from this account yet.</p>
+          </div>
+        </div>
+
+        <div class="admin-box">
+          <h4>Change Password</h4>
+          <div class="error-msg" id="memberPassError"></div>
+          <form id="memberChangePasswordForm">
+            <div class="field">
+              <label for="mCurrPass">Current Password *</label>
+              <input id="mCurrPass" type="password" required autocomplete="current-password">
+            </div>
+            <div class="grid-2" style="gap:12px;">
+              <div class="field">
+                <label for="mNewPass">New Password * (min 8 chars)</label>
+                <input id="mNewPass" type="password" required minlength="8" autocomplete="new-password">
+              </div>
+              <div class="field">
+                <label for="mConfirmPass">Confirm New Password *</label>
+                <input id="mConfirmPass" type="password" required minlength="8" autocomplete="new-password">
+              </div>
+            </div>
+            <button type="submit" class="btn btn-teal" style="padding:9px 18px; font-size:0.85rem;">Update Password</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- ADMIN DASHBOARD VIEW -->
+      <div id="adminDashboardView" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+          <span class="member-badge admin"><span class="db-status-dot"></span>Live Supabase Database Connected</span>
+          <button class="btn btn-outline" id="logoutBtn" type="button" style="padding:7px 16px; font-size:0.82rem;">Logout</button>
+        </div>
+
+        <div class="admin-tabs" role="tablist">
+          <button class="admin-tab active" data-tab="team" type="button">Team Members</button>
+          <button class="admin-tab" data-tab="innovations" type="button">Innovations</button>
+          <button class="admin-tab" data-tab="achievements" type="button">Achievements</button>
+          <button class="admin-tab" data-tab="quotes" type="button">Quotes</button>
+          <button class="admin-tab" data-tab="inquiries" type="button">Inquiries</button>
+          <button class="admin-tab" data-tab="site" type="button">Site Text &amp; Contact</button>
+          <button class="admin-tab" data-tab="profile" type="button">My Profile</button>
+          <button class="admin-tab" data-tab="backup" type="button">Security &amp; Backup</button>
+        </div>
+
+        <!-- TAB 1: TEAM MEMBERS -->
+        <div class="admin-panel active" id="panel-team">
+          <div class="admin-box">
+            <h4 id="teamFormTitle">Add Team Member</h4>
+            <form id="teamForm">
+              <input type="hidden" id="editMemberId">
+              <div class="grid-2" style="gap:12px;">
+                <div class="field">
+                  <label for="mName">Full Name *</label>
+                  <input id="mName" type="text" required placeholder="e.g. Karthikeyan R">
+                </div>
+                <div class="field">
+                  <label for="mRole">Role Title *</label>
+                  <input id="mRole" type="text" required placeholder="e.g. AI Research Engineer">
+                </div>
+              </div>
+              <div class="grid-2" style="gap:12px;">
+                <div class="field">
+                  <label for="mCategory">Category</label>
+                  <select id="mCategory">
+                    <option value="Founder">Founder &amp; Chairman</option>
+                    <option value="Co-founder">Co-Chairman</option>
+                    <option value="CEO">CEO</option>
+                    <option value="Research">Research Team</option>
+                    <option value="Developers">Developers</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="mPhoto">Member Photo (Supabase Storage, max 5MB)</label>
+                  <input id="mPhoto" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
+                </div>
+              </div>
+              <div id="mPhotoPreviewWrap" class="img-preview-row" style="display:none; margin-bottom:12px;">
+                <img id="mPhotoPreview" alt="Member preview">
+                <button type="button" class="btn-sm danger" id="removeMemberPhotoBtn">Remove Photo</button>
+              </div>
+              <div class="field">
+                <label for="mPortfolio">Portfolio Website URL (Optional)</label>
+                <input id="mPortfolio" type="url" placeholder="https://member-portfolio.com">
+              </div>
+              <div class="field">
+                <label for="mBio">Short Bio</label>
+                <textarea id="mBio" style="min-height:70px;" placeholder="Role summary or research focus..."></textarea>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-teal" id="teamSubmitBtn" style="padding:10px 20px; font-size:0.86rem;">Add Member</button>
+                <button type="button" class="btn btn-outline" id="cancelMemberEditBtn" style="display:none; padding:10px 18px; font-size:0.86rem;">Cancel Edit</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="admin-box">
+            <h4>Current Team Members</h4>
+            <div class="admin-search-row">
+              <input type="search" id="adminTeamSearch" placeholder="Filter team members...">
+            </div>
+            <div class="admin-list" id="adminTeamList"></div>
+          </div>
+        </div>
+
+        <!-- TAB 2: INNOVATIONS -->
+        <div class="admin-panel" id="panel-innovations">
+          <div class="admin-box">
+            <h4 id="innovationFormTitle">Add Innovation / Concept</h4>
+            <form id="innovationForm">
+              <input type="hidden" id="editInnovationId">
+              <div class="grid-2" style="gap:12px;">
+                <div class="field">
+                  <label for="iTitle">Project Title *</label>
+                  <input id="iTitle" type="text" required placeholder="e.g. MediBand AI">
+                </div>
+                <div class="field">
+                  <label for="iIcon">Badge Code (2-3 chars)</label>
+                  <input id="iIcon" type="text" maxlength="4" placeholder="e.g. AI">
+                </div>
+              </div>
+              <div class="field">
+                <label for="iDesc">Description *</label>
+                <textarea id="iDesc" required style="min-height:80px;" placeholder="Describe the healthcare technology concept..."></textarea>
+              </div>
+              <div class="grid-2" style="gap:12px;">
+                <div class="field">
+                  <label for="iTags">Tags (comma-separated)</label>
+                  <input id="iTags" type="text" placeholder="e.g. ESP32, Biosensors, Remote Monitoring">
+                </div>
+                <div class="field">
+                  <label for="iBanner">Project Banner / Photo (Supabase Storage, max 5MB)</label>
+                  <input id="iBanner" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
+                </div>
+              </div>
+              <div id="iBannerPreviewWrap" class="img-preview-row" style="display:none; margin-bottom:12px;">
+                <img id="iBannerPreview" alt="Project banner preview">
+                <button type="button" class="btn-sm danger" id="removeInnovationBannerBtn">Remove Banner</button>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-teal" id="innovationSubmitBtn" style="padding:10px 20px; font-size:0.86rem;">Add Innovation</button>
+                <button type="button" class="btn btn-outline" id="cancelInnovationEditBtn" style="display:none; padding:10px 18px; font-size:0.86rem;">Cancel Edit</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="admin-box">
+            <h4>Current Innovations</h4>
+            <div class="admin-search-row">
+              <input type="search" id="adminInnovationSearch" placeholder="Filter innovations...">
+            </div>
+            <div class="admin-list" id="adminInnovationList"></div>
+          </div>
+        </div>
+
+        <!-- TAB 3: ACHIEVEMENTS & CERTIFICATIONS -->
+        <div class="admin-panel" id="panel-achievements">
+          <div class="admin-box">
+            <h4 id="milestoneFormTitle">Add Achievement / Certification</h4>
+            <form id="milestoneForm">
+              <input type="hidden" id="editMilestoneId">
+              <div class="grid-2" style="gap:12px;">
+                <div class="field">
+                  <label for="aTitle">Title *</label>
+                  <input id="aTitle" type="text" required placeholder="e.g. NIT Hackathon — 1st Prize">
+                </div>
+                <div class="field">
+                  <label for="aCategory">Type / Badge</label>
+                  <select id="aCategory">
+                    <option value="">None</option>
+                    <option value="Achievement">Achievement</option>
+                    <option value="Certification">Certification</option>
+                    <option value="Award">Award</option>
+                    <option value="Hackathon">Hackathon</option>
+                  </select>
+                </div>
+              </div>
+              <div class="grid-2" style="gap:12px;">
+                <div class="field">
+                  <label for="aIcon">Icon / Symbol</label>
+                  <input id="aIcon" type="text" maxlength="4" placeholder="e.g. ★">
+                </div>
+                <div class="field">
+                  <label for="aImage">Certificate / Award Photo (Supabase Storage, max 5MB)</label>
+                  <input id="aImage" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
+                </div>
+              </div>
+              <div id="aImagePreviewWrap" class="img-preview-row" style="display:none; margin-bottom:12px;">
+                <img id="aImagePreview" alt="Certificate preview">
+                <button type="button" class="btn-sm danger" id="removeMilestoneImageBtn">Remove Photo</button>
+              </div>
+              <div class="field">
+                <label for="aDesc">Description *</label>
+                <textarea id="aDesc" required style="min-height:72px;" placeholder="Describe the achievement, award, or certification..."></textarea>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-teal" id="milestoneSubmitBtn" style="padding:10px 20px; font-size:0.86rem;">Add Achievement</button>
+                <button type="button" class="btn btn-outline" id="cancelMilestoneEditBtn" style="display:none; padding:10px 18px; font-size:0.86rem;">Cancel Edit</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="admin-box">
+            <h4>Current Achievements &amp; Certifications</h4>
+            <div class="admin-search-row">
+              <input type="search" id="adminMilestoneSearch" placeholder="Filter achievements...">
+            </div>
+            <div class="admin-list" id="adminMilestoneList"></div>
+          </div>
+        </div>
+
+        <!-- TAB 4: QUOTES -->
+        <div class="admin-panel" id="panel-quotes">
+          <div class="admin-box">
+            <h4>Hero Philosophy Quote</h4>
+            <form id="heroQuoteForm">
+              <div class="field">
+                <label for="editHeroQuote">Hero Quote Text</label>
+                <textarea id="editHeroQuote" style="min-height:68px;"></textarea>
+              </div>
+              <div class="field">
+                <label for="editHeroQuoteAuthor">Attribution</label>
+                <input id="editHeroQuoteAuthor" type="text" placeholder="— BioPulse Research Philosophy">
+              </div>
+              <button type="submit" class="btn btn-teal" style="padding:9px 18px; font-size:0.85rem;">Save Hero Quote</button>
+            </form>
+          </div>
+
+          <div class="admin-box">
+            <h4 id="rotatorFormTitle">Add Quote to Vision &amp; Mission Rotator</h4>
+            <form id="rotatorQuoteForm">
+              <input type="hidden" id="editRotatorId">
+              <div class="field">
+                <label for="qText">Quote Text *</label>
+                <textarea id="qText" required style="min-height:68px;" placeholder="Enter science, technology, or healthcare quote..."></textarea>
+              </div>
+              <div class="grid-2" style="gap:12px;">
+                <div class="field">
+                  <label for="qAuthor">Author *</label>
+                  <input id="qAuthor" type="text" required placeholder="e.g. Dr. A.P.J. Abdul Kalam">
+                </div>
+                <div class="field">
+                  <label for="qTheme">Theme Label</label>
+                  <input id="qTheme" type="text" placeholder="e.g. Excellence &amp; Innovation">
+                </div>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-teal" id="rotatorSubmitBtn" style="padding:9px 18px; font-size:0.85rem;">Add Quote</button>
+                <button type="button" class="btn btn-outline" id="cancelRotatorEditBtn" style="display:none; padding:9px 16px; font-size:0.85rem;">Cancel Edit</button>
+              </div>
+            </form>
+            <div class="admin-list" id="adminQuoteList"></div>
+          </div>
+        </div>
+
+        <!-- TAB 5: CONTACT INQUIRIES -->
+        <div class="admin-panel" id="panel-inquiries">
+          <div class="admin-box">
+            <h4>Contact Form Inquiries</h4>
+            <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:10px;">
+              Messages submitted by visitors via the Contact BioPulse form are stored securely in Supabase PostgreSQL.
+            </p>
+            <div class="admin-search-row">
+              <input type="search" id="inquirySearch" placeholder="Search inquiries by name, email, or subject...">
+              <select id="inquiryStatusFilter">
+                <option value="all">All Statuses</option>
+                <option value="new">New</option>
+                <option value="read">Read</option>
+                <option value="replied">Replied</option>
+                <option value="archived">Archived</option>
+              </select>
+            </div>
+            <div class="admin-list" id="adminInquiryList"></div>
+          </div>
+        </div>
+
+        <!-- TAB 6: SITE TEXT & CONTACT -->
+        <div class="admin-panel" id="panel-site">
+          <form id="siteTextForm">
+            <div class="admin-box">
+              <h4>Hero &amp; Purpose</h4>
+              <div class="field">
+                <label for="sHeroHeadline">Hero Headline</label>
+                <input id="sHeroHeadline" type="text" required>
+              </div>
+              <div class="field">
+                <label for="sHeroLead">Hero Tagline / Lead</label>
+                <textarea id="sHeroLead" required style="min-height:74px;"></textarea>
+              </div>
+              <div class="grid-2" style="gap:12px;">
+                <div class="field">
+                  <label for="sVision">Our Vision</label>
+                  <textarea id="sVision" required style="min-height:80px;"></textarea>
+                </div>
+                <div class="field">
+                  <label for="sMission">Our Mission</label>
+                  <textarea id="sMission" required style="min-height:80px;"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <div class="admin-box">
+              <h4>About BioPulse Blocks</h4>
+              <div class="grid-2" style="gap:12px;">
+                <div class="field">
+                  <label for="sAbout1Title">Card 01 Title</label>
+                  <input id="sAbout1Title" type="text" required>
+                </div>
+                <div class="field">
+                  <label for="sAbout1Desc">Card 01 Text</label>
+                  <textarea id="sAbout1Desc" required style="min-height:70px;"></textarea>
+                </div>
+              </div>
+              <div class="grid-2" style="gap:12px;">
+                <div class="field">
+                  <label for="sAbout2Title">Card 02 Title</label>
+                  <input id="sAbout2Title" type="text" required>
+                </div>
+                <div class="field">
+                  <label for="sAbout2Desc">Card 02 Text</label>
+                  <textarea id="sAbout2Desc" required style="min-height:70px;"></textarea>
+                </div>
+              </div>
+              <div class="grid-2" style="gap:12px;">
+                <div class="field">
+                  <label for="sAbout3Title">Card 03 Title</label>
+                  <input id="sAbout3Title" type="text" required>
+                </div>
+                <div class="field">
+                  <label for="sAbout3Desc">Card 03 Text</label>
+                  <textarea id="sAbout3Desc" required style="min-height:70px;"></textarea>
+                </div>
+              </div>
+              <div class="grid-2" style="gap:12px;">
+                <div class="field">
+                  <label for="sHubDesc">Regional Innovation Hub Text</label>
+                  <textarea id="sHubDesc" required style="min-height:68px;"></textarea>
+                </div>
+                <div class="field">
+                  <label for="sHubBadge">Hub Badge</label>
+                  <input id="sHubBadge" type="text" required>
+                </div>
+              </div>
+            </div>
+
+            <div class="admin-box">
+              <h4>Contact &amp; Location</h4>
+              <div class="grid-2" style="gap:12px;">
+                <div class="field">
+                  <label for="sEmail">Official Email</label>
+                  <input id="sEmail" type="email" required>
+                </div>
+                <div class="field">
+                  <label for="sLocation">Headquarters Location</label>
+                  <input id="sLocation" type="text" required>
+                </div>
+              </div>
+              <div class="grid-2" style="gap:12px;">
+                <div class="field">
+                  <label for="sInstaHandle">Instagram Handle</label>
+                  <input id="sInstaHandle" type="text" required placeholder="@bio__pulse">
+                </div>
+                <div class="field">
+                  <label for="sInstaUrl">Instagram URL</label>
+                  <input id="sInstaUrl" type="url" required placeholder="https://www.instagram.com/bio__pulse">
+                </div>
+              </div>
+              <div class="grid-2" style="gap:12px;">
+                <div class="field">
+                  <label for="sPortalLabel">Official Portal Button Label</label>
+                  <input id="sPortalLabel" type="text" placeholder="BioPulse Official Portal">
+                </div>
+                <div class="field">
+                  <label for="sPortalUrl">BioPulse Official Portal URL (Footer)</label>
+                  <input id="sPortalUrl" type="url" placeholder="https://portal.biopulse.example.com">
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Save All Site Text &amp; Contact</button>
+          </form>
+        </div>
+
+        <!-- TAB 7: ADMIN PROFILE -->
+        <div class="admin-panel" id="panel-profile">
+          <div class="admin-box">
+            <h4>My Profile</h4>
+            <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:12px;" id="adminProfileMeta"></p>
+            <form id="adminProfileForm">
+              <div class="grid-2" style="gap:12px;">
+                <div class="field">
+                  <label for="apName">Full Name *</label>
+                  <input id="apName" type="text" required>
+                </div>
+                <div class="field">
+                  <label for="apPhone">Phone</label>
+                  <input id="apPhone" type="text" placeholder="Optional phone number">
+                </div>
+              </div>
+              <div class="field">
+                <label for="apDepartment">Department / Focus Area</label>
+                <input id="apDepartment" type="text" placeholder="e.g. Biomedical AI Leadership">
+              </div>
+              <div class="field">
+                <label for="apIntro">Short Introduction</label>
+                <textarea id="apIntro" style="min-height:70px;" placeholder="Role summary..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-teal" style="padding:9px 18px; font-size:0.85rem;">Save Profile</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- TAB 8: SECURITY & BACKUP -->
+        <div class="admin-panel" id="panel-backup">
+          <div class="demo-note">
+            <strong>Live Database Persistence Active:</strong><br>
+            All edits, uploads, inquiries, and accounts are stored securely in <strong>Supabase PostgreSQL</strong>,
+            <strong>Supabase Auth</strong>, and <strong>Supabase Storage</strong>. Changes are instantly visible across all devices.
+          </div>
+
+          <div class="admin-box">
+            <h4>Change Account Password (Supabase Auth)</h4>
+            <div class="error-msg" id="passChangeError"></div>
+            <form id="changePasswordForm">
+              <div class="field">
+                <label for="currPass">Current Password *</label>
+                <input id="currPass" type="password" required autocomplete="current-password" placeholder="Enter current password">
+              </div>
+              <div class="grid-2" style="gap:12px;">
+                <div class="field">
+                  <label for="newPass">New Password * (min 8 chars)</label>
+                  <input id="newPass" type="password" required minlength="8" autocomplete="new-password" placeholder="Enter new password">
+                </div>
+                <div class="field">
+                  <label for="confirmPass">Confirm New Password *</label>
+                  <input id="confirmPass" type="password" required minlength="8" autocomplete="new-password" placeholder="Re-enter new password">
+                </div>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-teal" style="padding:9px 18px; font-size:0.85rem;">Update Password</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="admin-box">
+            <h4>Export Database Backup (JSON)</h4>
+            <p style="font-size:0.88rem; color:var(--text-secondary); margin-bottom:12px;">
+              Download a JSON backup directly from the live Supabase database (site settings, team, innovations, quotes, and achievements).
+            </p>
+            <div class="form-actions">
+              <button type="button" class="btn btn-teal" id="exportJsonBtn">Download JSON Backup</button>
+            </div>
+          </div>
+
+          <div class="admin-box">
+            <h4>Restore Database from JSON</h4>
+            <p style="font-size:0.88rem; color:var(--text-secondary); margin-bottom:12px;">
+              Select a previously exported BioPulse <code>.json</code> backup file to validate and preview counts before restoring to Supabase.
+            </p>
+            <input type="file" id="importJsonInput" accept="application/json,.json">
+            <div class="error-msg" id="importJsonError" style="margin-top:12px; margin-bottom:0;"></div>
+            <div id="importPreviewBox" style="display:none; margin-top:14px; padding:14px; border-radius:12px; background:var(--bg-input); border:1px solid var(--border-strong);">
+              <strong style="color:var(--teal-bright); font-size:0.88rem;">Backup Validated — Preview Summary</strong>
+              <ul id="importPreviewList" style="list-style:none; margin:10px 0 14px; font-size:0.84rem; color:var(--text-secondary); display:grid; gap:4px;"></ul>
+              <div class="form-actions">
+                <button type="button" class="btn btn-teal" id="confirmRestoreBtn" style="padding:9px 18px; font-size:0.85rem;">Confirm &amp; Restore to Supabase</button>
+                <button type="button" class="btn btn-outline" id="cancelRestoreBtn" style="padding:9px 16px; font-size:0.85rem;">Cancel</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/script.js" defer></script>
+</body>
+</html>

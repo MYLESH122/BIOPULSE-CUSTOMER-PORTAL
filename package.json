@@ -1,0 +1,24 @@
+{
+  "name": "biopulse-fullstack",
+  "version": "1.0.0",
+  "description": "BioPulse Healthcare & AI — Full-stack web application with Express.js REST API, Supabase PostgreSQL, Auth, and Storage.",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "node --watch backend/server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.57.4",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.2",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.1.0",
+    "helmet": "^8.1.0",
+    "multer": "^2.0.2",
+    "zod": "^4.1.5"
+  }
+}

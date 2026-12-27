@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="biopulse-api-base" content="">
+  <title>BioPulse — Super Admin Control Portal</title>
+  <link rel="icon" type="image/jpeg" href="/assets/biopulse-logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin.css">
+</head>
+<body>
+
+  <!-- AUTH / ACCESS DENIED SCREEN -->
+  <div class="auth-screen" id="authScreen">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <img src="/assets/biopulse-logo.jpg" alt="BioPulse logo">
+        <div>
+          <strong>BioPulse</strong>
+          <span>Super Admin Portal</span>
+        </div>
+      </div>
+
+      <div id="authAlert"></div>
+
+      <!-- LOGIN FORM -->
+      <div id="loginBox">
+        <h1>Super Admin Sign In</h1>
+        <p class="sub">Authorized &amp; email-verified Super Administrators only.</p>
+        <form id="saLoginForm">
+          <div class="field">
+            <label for="saEmail">Admin Email</label>
+            <input id="saEmail" type="email" required autocomplete="email" placeholder="admin@example.com">
+          </div>
+          <div class="field">
+            <label for="saPassword">Password</label>
+            <input id="saPassword" type="password" required autocomplete="current-password" placeholder="Enter your password">
+          </div>
+          <button type="submit" class="btn btn-primary" id="saLoginBtn" style="width:100%;">Sign In to Control Panel</button>
+        </form>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:16px; font-size:0.82rem;">
+          <button type="button" class="btn btn-outline btn-sm" id="showForgotBtn">Forgot Password?</button>
+          <a href="/">← Back to Website</a>
+        </div>
+      </div>
+
+      <!-- FORGOT PASSWORD FORM -->
+      <div id="forgotBox" style="display:none;">
+        <h1>Reset Password</h1>
+        <p class="sub">Receive a secure Supabase password recovery link via email.</p>
+        <form id="saForgotForm">
+          <div class="field">
+            <label for="fpEmail">Authorized Admin Email</label>
+            <input id="fpEmail" type="email" required placeholder="admin@example.com">
+          </div>
+          <button type="submit" class="btn btn-primary" id="saForgotBtn" style="width:100%;">Send Reset Link</button>
+        </form>
+        <div style="margin-top:14px;">
+          <button type="button" class="btn btn-outline btn-sm" id="backToLoginBtn">← Back to Sign In</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUPER ADMIN SHELL -->
+  <div class="app-shell" id="appShell" style="display:none;">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-head">
+        <img src="/assets/biopulse-logo.jpg" id="sidebarLogo" alt="BioPulse">
+        <div>
+          <strong>BioPulse</strong>
+          <span>Super Admin</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav">
+        <span class="nav-group-label">Overview</span>
+        <button class="side-btn active" data-panel="dashboard"><span class="ico">📊</span>Dashboard</button>
+
+        <span class="nav-group-label">Content Management</span>
+        <button class="side-btn" data-panel="content"><span class="ico">📝</span>Website Content</button>
+        <button class="side-btn" data-panel="home"><span class="ico">🏠</span>Home Page Editor</button>
+        <button class="side-btn" data-panel="about"><span class="ico">ℹ️</span>About Us Editor</button>
+        <button class="side-btn" data-panel="team"><span class="ico">👥</span>Team Management</button>
+        <button class="side-btn" data-panel="projects"><span class="ico">🚀</span>Projects Management</button>
+        <button class="side-btn" data-panel="achievements"><span class="ico">🏆</span>Achievements</button>
+        <button class="side-btn" data-panel="events"><span class="ico">📅</span>Events</button>
+        <button class="side-btn" data-panel="gallery"><span class="ico">🖼️</span>Gallery</button>
+        <button class="side-btn" data-panel="documents"><span class="ico">📄</span>Documents</button>
+
+        <span class="nav-group-label">Administration</span>
+        <button class="side-btn" data-panel="members"><span class="ico">🧑‍💼</span>Member Management</button>
+        <button class="side-btn" data-panel="admins"><span class="ico">🛡️</span>Admin Accounts</button>
+        <button class="side-btn" data-panel="logs"><span class="ico">📜</span>Activity Logs</button>
+        <button class="side-btn" data-panel="settings"><span class="ico">⚙️</span>Website Settings</button>
+        <button class="side-btn" data-panel="security"><span class="ico">🔒</span>Security Settings</button>
+        <button class="side-btn logout" id="sidebarLogoutBtn"><span class="ico">🚪</span>Logout</button>
+      </nav>
+    </aside>
+
+    <div class="main-col">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Toggle sidebar">☰</button>
+          <h2 id="pageTitle">Dashboard</h2>
+        </div>
+        <div class="topbar-right">
+          <a href="/" target="_blank" class="btn btn-outline btn-sm">View Live Site ↗</a>
+          <div class="user-chip"><span class="dot-live"></span><span id="topAdminEmail">Super Admin</span></div>
+        </div>
+      </header>
+
+      <main class="content">
+        <div id="resetBanner" class="alert warn" style="display:none;">
+          <strong>Security Notice — Password Reset Recommended:</strong> This Super Admin account is flagged for an initial password change. Please update your password under <strong>Security Settings</strong>.
+          <button type="button" class="btn btn-navy btn-sm" id="jumpSecurityBtn" style="margin-left:10px;">Go to Security Settings</button>
+        </div>
+
+        <!-- 1. DASHBOARD -->
+        <section class="panel active" id="panel-dashboard">
+          <div class="kpi-grid" id="kpiGrid"></div>
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-head"><h3>Member Approval Breakdown</h3></div>
+              <div id="chartMemberStatus" class="chart-bar-list"></div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3>Projects by Status</h3></div>
+              <div id="chartProjectStatus" class="chart-bar-list"></div>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-head"><h3>Registrations by Month</h3></div>
+              <div id="chartRegistrations" class="chart-bar-list"></div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3>Members by Department</h3></div>
+              <div id="chartDepartments" class="chart-bar-list"></div>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-head"><h3>New Registrations</h3></div>
+              <div id="recentRegsList" class="list-stack"></div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3>Recent Admin Activities</h3></div>
+              <div id="recentLogsList" class="list-stack"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. WEBSITE CONTENT (Quotes + Inquiries) -->
+        <section class="panel" id="panel-content">
+          <div class="card">
+            <div class="card-head">
+              <div><h3>Hero Philosophy Quote</h3><p>Displayed inside the Home hero quote banner.</p></div>
+            </div>
+            <form id="heroQuoteForm">
+              <div class="field"><label>Quote Text</label><textarea id="hqText" required></textarea></div>
+              <div class="field"><label>Author / Attribution</label><input id="hqAuthor" type="text" required></div>
+              <button class="btn btn-primary" type="submit">Save Hero Quote</button>
+            </form>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <div><h3 id="quoteFormHeading">Vision &amp; Mission Quote Rotator</h3><p>Add, edit, or remove rotating quotes shown on the website.</p></div>
+            </div>
+            <form id="quoteForm">
+              <input type="hidden" id="editQuoteId">
+              <div class="field"><label>Quote Text *</label><textarea id="qText" required></textarea></div>
+              <div class="grid-2">
+                <div class="field"><label>Author *</label><input id="qAuthor" type="text" required></div>
+                <div class="field"><label>Theme Label</label><input id="qTheme" type="text" placeholder="e.g. Ethical Science"></div>
+              </div>
+              <div class="form-row">
+                <button class="btn btn-primary" id="quoteSubmitBtn" type="submit">Add Quote</button>
+                <button class="btn btn-outline" id="cancelQuoteBtn" type="button" style="display:none;">Cancel</button>
+              </div>
+            </form>
+            <div class="list-stack" id="quotesList" style="margin-top:16px;"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><div><h3>Contact Form Inquiries</h3><p>Messages submitted by website visitors.</p></div></div>
+            <div class="toolbar">
+              <input type="search" id="inqSearch" placeholder="Search inquiries...">
+              <select id="inqStatus">
+                <option value="all">All Statuses</option>
+                <option value="new">New</option>
+                <option value="read">Read</option>
+                <option value="replied">Replied</option>
+                <option value="archived">Archived</option>
+              </select>
+            </div>
+            <div class="list-stack" id="inquiriesList"></div>
+          </div>
+        </section>
+
+        <!-- 3. HOME PAGE EDITOR -->
+        <section class="panel" id="panel-home">
+          <form id="homeForm">
+            <div class="card">
+              <div class="card-head"><div><h3>Hero Section &amp; Announcements</h3><p>Changes appear immediately on the live homepage.</p></div></div>
+              <div class="grid-2">
+                <div class="field"><label>Website Title (Browser Tab)</label><input id="hSiteTitle" type="text" required></div>
+                <div class="field"><label>Hero Eyebrow Label</label><input id="hEyebrow" type="text"></div>
+              </div>
+              <div class="field"><label>Hero Headline *</label><input id="hHeadline" type="text" required></div>
+              <div class="field"><label>Hero Subtitle / Lead *</label><textarea id="hLead" required></textarea></div>
+              <div class="grid-2">
+                <div class="field"><label>Primary Button Label</label><input id="hCta1Label" type="text"></div>
+                <div class="field"><label>Primary Button Link</label><input id="hCta1Url" type="text" placeholder="#innovations"></div>
+                <div class="field"><label>Secondary Button Label</label><input id="hCta2Label" type="text"></div>
+                <div class="field"><label>Secondary Button Link</label><input id="hCta2Url" type="text" placeholder="#contact"></div>
+              </div>
+              <div class="field">
+                <label>Hero Banner Image (Optional — replaces default hero logo when set)</label>
+                <input id="hBannerFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
+                <div class="progress-wrap" id="hBannerProg"><div class="progress-bar"></div></div>
+                <div id="hBannerPreview" class="preview-box" style="display:none;"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head"><h3>Announcement Banner</h3></div>
+              <label class="checkbox-line"><input type="checkbox" id="hAnnActive"> Show announcement bar at top of public website</label>
+              <div class="grid-2">
+                <div class="field"><label>Announcement Text</label><input id="hAnnText" type="text" placeholder="e.g. Applications open for Summer R&amp;D Cohort!"></div>
+                <div class="field"><label>Announcement Link (Optional)</label><input id="hAnnUrl" type="url" placeholder="https://..."></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div><h3>Homepage Statistics</h3><p>Key numbers displayed on the public homepage.</p></div>
+                <button type="button" class="btn btn-outline btn-sm" id="addStatRowBtn">+ Add Stat</button>
+              </div>
+              <div id="statsRows"></div>
+            </div>
+
+            <button class="btn btn-primary" type="submit">Save Home Page Changes</button>
+          </form>
+        </section>
+
+        <!-- 4. ABOUT US EDITOR -->
+        <section class="panel" id="panel-about">
+          <form id="aboutForm">
+            <div class="card">
+              <div class="card-head"><h3>About BioPulse Section</h3></div>
+              <div class="field"><label>Section Heading</label><input id="abSecTitle" type="text" required></div>
+              <div class="field"><label>Section Subtitle</label><textarea id="abSecSub"></textarea></div>
+              <div class="grid-2">
+                <div class="field"><label>Card 01 Title</label><input id="ab1Title" type="text" required></div>
+                <div class="field"><label>Card 01 Description</label><textarea id="ab1Desc" required></textarea></div>
+                <div class="field"><label>Card 02 Title</label><input id="ab2Title" type="text" required></div>
+                <div class="field"><label>Card 02 Description</label><textarea id="ab2Desc" required></textarea></div>
+                <div class="field"><label>Card 03 Title</label><input id="ab3Title" type="text" required></div>
+                <div class="field"><label>Card 03 Description</label><textarea id="ab3Desc" required></textarea></div>
+              </div>
+              <div class="grid-2">
+                <div class="field"><label>Regional Hub Description</label><textarea id="abHubDesc" required></textarea></div>
+                <div class="field"><label>Regional Hub Badge</label><input id="abHubBadge" type="text" required></div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3>Vision, Mission &amp; Team Description</h3></div>
+              <div class="grid-2">
+                <div class="field"><label>Our Vision *</label><textarea id="abVision" required></textarea></div>
+                <div class="field"><label>Our Mission *</label><textarea id="abMission" required></textarea></div>
+              </div>
+              <div class="field"><label>Team Section Subtitle</label><textarea id="abTeamSub"></textarea></div>
+            </div>
+            <button class="btn btn-primary" type="submit">Save About Us Changes</button>
+          </form>
+        </section>
+
+        <!-- 5. TEAM MANAGEMENT -->
+        <section class="panel" id="panel-team">
+          <div class="card">
+            <div class="card-head"><h3 id="teamHeading">Add Team Member</h3></div>
+            <form id="teamForm">
+              <input type="hidden" id="editTeamId">
+              <div class="grid-3">
+                <div class="field"><label>Full Name *</label><input id="tName" type="text" required></div>
+                <div class="field"><label>Designation / Role *</label><input id="tRole" type="text" required></div>
+                <div class="field"><label>Category *</label>
+                  <select id="tCategory">
+                    <option value="Founder">Founder &amp; Chairman</option>
+                    <option value="Co-founder">Co-Chairman</option>
+                    <option value="CEO">CEO</option>
+                    <option value="Research">Research Team</option>
+                    <option value="Developers">Developers</option>
+                  </select>
+                </div>
+              </div>
+              <div class="grid-2">
+                <div class="field"><label>Department</label><input id="tDept" type="text" placeholder="e.g. Biomedical AI"></div>
+                <div class="field"><label>Portfolio URL</label><input id="tPortfolio" type="url" placeholder="https://..."></div>
+              </div>
+              <div class="field"><label>Short Biography</label><textarea id="tBio"></textarea></div>
+              <div class="field">
+                <label>Profile Picture (max 5MB)</label>
+                <input id="tPhotoFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
+                <div class="progress-wrap" id="tPhotoProg"><div class="progress-bar"></div></div>
+                <div id="tPhotoPreview" class="preview-box" style="display:none;"></div>
+              </div>
+              <div class="form-row">
+                <button class="btn btn-primary" id="teamSubmitBtn" type="submit">Add Team Member</button>
+                <button class="btn btn-outline" id="cancelTeamBtn" type="button" style="display:none;">Cancel</button>
+              </div>
+            </form>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>Team Members</h3></div>
+            <div class="toolbar"><input type="search" id="teamSearch" placeholder="Search team members..."></div>
+            <div class="list-stack" id="teamList"></div>
+          </div>
+        </section>
+
+        <!-- 6. PROJECTS MANAGEMENT (Innovations + PDF/PPT) -->
+        <section class="panel" id="panel-projects">
+          <div class="card">
+            <div class="card-head"><h3 id="projHeading">Add Project / Innovation</h3></div>
+            <form id="projForm">
+              <input type="hidden" id="editProjId">
+              <div class="grid-3">
+                <div class="field"><label>Project Title *</label><input id="pTitle" type="text" required></div>
+                <div class="field"><label>Category</label><input id="pCategory" type="text" value="Healthcare AI"></div>
+                <div class="field"><label>Status</label>
+                  <select id="pStatus">
+                    <option value="Concept R&D">Concept R&amp;D</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Prototype">Prototype</option>
+                    <option value="Testing">Testing</option>
+                    <option value="Completed">Completed</option>
+                    <option value="Archived">Archived</option>
+                  </select>
+                </div>
+              </div>
+              <div class="grid-2">
+                <div class="field"><label>Icon Code (2-3 chars)</label><input id="pIcon" type="text" maxlength="6" placeholder="AI"></div>
+                <div class="field"><label>Tags (comma-separated)</label><input id="pTags" type="text" placeholder="ESP32, Biosensors, AI"></div>
+              </div>
+              <div class="field"><label>Description *</label><textarea id="pDesc" required></textarea></div>
+              <div class="grid-3">
+                <div class="field">
+                  <label>Project Image (max 5MB)</label>
+                  <input id="pBannerFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
+                  <div class="progress-wrap" id="pBannerProg"><div class="progress-bar"></div></div>
+                  <div id="pBannerPreview" class="preview-box" style="display:none;"></div>
+                </div>
+                <div class="field">
+                  <label>Project PDF (max 20MB)</label>
+                  <input id="pPdfFile" type="file" accept="application/pdf">
+                  <div class="progress-wrap" id="pPdfProg"><div class="progress-bar"></div></div>
+                  <div id="pPdfInfo" style="font-size:0.78rem; color:var(--teal); margin-top:4px;"></div>
+                </div>
+                <div class="field">
+                  <label>Project PPT / PPTX (max 20MB)</label>
+                  <input id="pPptFile" type="file" accept=".ppt,.pptx,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation">
+                  <div class="progress-wrap" id="pPptProg"><div class="progress-bar"></div></div>
+                  <div id="pPptInfo" style="font-size:0.78rem; color:var(--teal); margin-top:4px;"></div>
+                </div>
+              </div>
+              <div class="form-row">
+                <button class="btn btn-primary" id="projSubmitBtn" type="submit">Add Project</button>
+                <button class="btn btn-outline" id="cancelProjBtn" type="button" style="display:none;">Cancel</button>
+              </div>
+            </form>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>All Projects</h3></div>
+            <div class="toolbar">
+              <input type="search" id="projSearch" placeholder="Search projects...">
+              <select id="projStatusFilter">
+                <option value="all">All Statuses</option>
+                <option value="Concept R&D">Concept R&amp;D</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Prototype">Prototype</option>
+                <option value="Testing">Testing</option>
+                <option value="Completed">Completed</option>
+                <option value="Archived">Archived</option>
+              </select>
+            </div>
+            <div class="list-stack" id="projList"></div>
+          </div>
+        </section>
+
+        <!-- 7. ACHIEVEMENTS -->
+        <section class="panel" id="panel-achievements">
+          <div class="card">
+            <div class="card-head"><h3 id="achHeading">Add Achievement / Certification</h3></div>
+            <form id="achForm">
+              <input type="hidden" id="editAchId">
+              <div class="grid-3">
+                <div class="field"><label>Title *</label><input id="aTitle" type="text" required></div>
+                <div class="field"><label>Category</label>
+                  <select id="aCategory">
+                    <option value="">None</option>
+                    <option value="Achievement">Achievement</option>
+                    <option value="Certification">Certification</option>
+                    <option value="Award">Award</option>
+                    <option value="Hackathon">Hackathon</option>
+                  </select>
+                </div>
+                <div class="field"><label>Icon / Symbol</label><input id="aIcon" type="text" maxlength="6" value="★"></div>
+              </div>
+              <div class="grid-2">
+                <div class="field"><label>Issuer / Organization</label><input id="aIssuer" type="text" placeholder="e.g. NIT Trichy"></div>
+                <div class="field"><label>Award Date</label><input id="aDate" type="date"></div>
+              </div>
+              <div class="field"><label>Description *</label><textarea id="aDesc" required></textarea></div>
+              <div class="field">
+                <label>Certificate / Award Photo (max 5MB)</label>
+                <input id="aImgFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
+                <div class="progress-wrap" id="aImgProg"><div class="progress-bar"></div></div>
+                <div id="aImgPreview" class="preview-box" style="display:none;"></div>
+              </div>
+              <div class="form-row">
+                <button class="btn btn-primary" id="achSubmitBtn" type="submit">Add Achievement</button>
+                <button class="btn btn-outline" id="cancelAchBtn" type="button" style="display:none;">Cancel</button>
+              </div>
+            </form>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>Achievements &amp; Certifications</h3></div>
+            <div class="list-stack" id="achList"></div>
+          </div>
+        </section>
+
+        <!-- 8. EVENTS -->
+        <section class="panel" id="panel-events">
+          <div class="card">
+            <div class="card-head"><h3 id="evtHeading">Create Event</h3></div>
+            <form id="evtForm">
+              <input type="hidden" id="editEvtId">
+              <div class="grid-3">
+                <div class="field"><label>Event Title *</label><input id="eTitle" type="text" required></div>
+                <div class="field"><label>Category</label><input id="eCategory" type="text" value="Workshop"></div>
+                <div class="field"><label>Status</label>
+                  <select id="eStatus">
+                    <option value="upcoming">Upcoming</option>
+                    <option value="ongoing">Ongoing</option>
+                    <option value="completed">Completed</option>
+                    <option value="cancelled">Cancelled</option>
+                  </select>
+                </div>
+              </div>
+              <div class="grid-3">
+                <div class="field"><label>Start Date &amp; Time *</label><input id="eDate" type="datetime-local" required></div>
+                <div class="field"><label>End Date &amp; Time</label><input id="eEndDate" type="datetime-local"></div>
+                <div class="field"><label>Location</label><input id="eLocation" type="text" placeholder="Erode / Online"></div>
+              </div>
+              <div class="field"><label>Registration URL (Optional)</label><input id="eRegUrl" type="url" placeholder="https://..."></div>
+              <div class="field"><label>Description</label><textarea id="eDesc"></textarea></div>
+              <div class="field">
+                <label>Event Poster / Photo (max 5MB)</label>
+                <input id="eImgFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
+                <div class="progress-wrap" id="eImgProg"><div class="progress-bar"></div></div>
+                <div id="eImgPreview" class="preview-box" style="display:none;"></div>
+              </div>
+              <label class="checkbox-line"><input type="checkbox" id="ePublished" checked> Publish on public website</label>
+              <div class="form-row">
+                <button class="btn btn-primary" id="evtSubmitBtn" type="submit">Create Event</button>
+                <button class="btn btn-outline" id="cancelEvtBtn" type="button" style="display:none;">Cancel</button>
+              </div>
+            </form>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>All Events</h3></div>
+            <div class="list-stack" id="evtList"></div>
+          </div>
+        </section>
+
+        <!-- 9. GALLERY -->
+        <section class="panel" id="panel-gallery">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-head"><h3 id="albumHeading">Create Album</h3></div>
+              <form id="albumForm">
+                <input type="hidden" id="editAlbumId">
+                <div class="field"><label>Album Name *</label><input id="alName" type="text" required></div>
+                <div class="field"><label>Category</label><input id="alCategory" type="text" value="Events"></div>
+                <div class="field"><label>Description</label><textarea id="alDesc"></textarea></div>
+                <label class="checkbox-line"><input type="checkbox" id="alPublished" checked> Published</label>
+                <div class="form-row">
+                  <button class="btn btn-primary" id="albumSubmitBtn" type="submit">Create Album</button>
+                  <button class="btn btn-outline" id="cancelAlbumBtn" type="button" style="display:none;">Cancel</button>
+                </div>
+              </form>
+              <div class="list-stack" id="albumsList" style="margin-top:14px;"></div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3 id="galHeading">Upload Gallery Image</h3></div>
+              <form id="galForm">
+                <input type="hidden" id="editGalId">
+                <div class="field"><label>Title *</label><input id="gTitle" type="text" required></div>
+                <div class="grid-2">
+                  <div class="field"><label>Album</label><select id="gAlbum"><option value="">No Album</option></select></div>
+                  <div class="field"><label>Category</label><input id="gCategory" type="text" value="General"></div>
+                </div>
+                <div class="field"><label>Caption</label><textarea id="gCaption"></textarea></div>
+                <div class="field">
+                  <label>Image *</label>
+                  <input id="gImgFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
+                  <div class="progress-wrap" id="gImgProg"><div class="progress-bar"></div></div>
+                  <div id="gImgPreview" class="preview-box" style="display:none;"></div>
+                </div>
+                <label class="checkbox-line"><input type="checkbox" id="gPublished" checked> Published</label>
+                <div class="form-row">
+                  <button class="btn btn-primary" id="galSubmitBtn" type="submit">Save Image</button>
+                  <button class="btn btn-outline" id="cancelGalBtn" type="button" style="display:none;">Cancel</button>
+                </div>
+              </form>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>Gallery Images</h3></div>
+            <div class="gallery-admin-grid" id="galleryGrid"></div>
+          </div>
+        </section>
+
+        <!-- 10. DOCUMENTS -->
+        <section class="panel" id="panel-documents">
+          <div class="card">
+            <div class="card-head"><h3 id="docHeading">Upload Document</h3></div>
+            <form id="docForm">
+              <input type="hidden" id="editDocId">
+              <div class="grid-3">
+                <div class="field"><label>Title *</label><input id="dTitle" type="text" required></div>
+                <div class="field"><label>Category</label><input id="dCategory" type="text" value="Research Paper"></div>
+                <div class="field"><label>Visibility *</label>
+                  <select id="dVisibility">
+                    <option value="public">Public (Anyone can download)</option>
+                    <option value="members">Approved Members Only</option>
+                    <option value="admin">Super Admins Only</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field"><label>Description</label><textarea id="dDesc"></textarea></div>
+              <div class="field">
+                <label>File (PDF, PPT, PPTX, DOC, DOCX, XLS, XLSX, TXT, CSV, Images — max 20MB)</label>
+                <input id="dFile" type="file">
+                <div class="progress-wrap" id="dFileProg"><div class="progress-bar"></div></div>
+                <div id="dFileInfo" style="font-size:0.78rem; color:var(--teal); margin-top:4px;"></div>
+              </div>
+              <div class="form-row">
+                <button class="btn btn-primary" id="docSubmitBtn" type="submit">Save Document</button>
+                <button class="btn btn-outline" id="cancelDocBtn" type="button" style="display:none;">Cancel</button>
+              </div>
+            </form>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>All Documents</h3></div>
+            <div class="toolbar">
+              <input type="search" id="docSearch" placeholder="Search documents...">
+              <select id="docVisFilter">
+                <option value="all">All Visibility</option>
+                <option value="public">Public</option>
+                <option value="members">Members Only</option>
+                <option value="admin">Super Admins Only</option>
+              </select>
+            </div>
+            <div class="list-stack" id="docsList"></div>
+          </div>
+        </section>
+
+        <!-- 11. MEMBER MANAGEMENT -->
+        <section class="panel" id="panel-members">
+          <div class="card">
+            <div class="card-head">
+              <div><h3>Member Management</h3><p>Approve, reject, suspend, restore, edit profiles, and change roles.</p></div>
+              <button class="btn btn-navy btn-sm" id="exportMembersBtn" type="button">⬇ Download CSV</button>
+            </div>
+            <div class="toolbar">
+              <input type="search" id="memSearch" placeholder="Search by name, email, department, code...">
+              <select id="memDeptFilter"><option value="all">All Departments</option></select>
+              <select id="memStatusFilter">
+                <option value="all">All Statuses</option>
+                <option value="pending">Pending</option>
+                <option value="approved">Approved</option>
+                <option value="rejected">Rejected</option>
+                <option value="suspended">Suspended</option>
+              </select>
+              <select id="memRoleFilter">
+                <option value="all">All Roles</option>
+                <option value="member">Member</option>
+                <option value="admin">Admin</option>
+              </select>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Member</th>
+                    <th>Department</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Joined</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="membersTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 12. ADMIN ACCOUNTS -->
+        <section class="panel" id="panel-admins">
+          <div class="card">
+            <div class="card-head">
+              <div><h3>Authorized Super Admin Accounts</h3><p>Only verified accounts listed here can access <code>/admin</code>.</p></div>
+            </div>
+            <form id="addAdminForm">
+              <div class="grid-3">
+                <div class="field"><label>Email Address *</label><input id="naEmail" type="email" required placeholder="third-admin@gmail.com"></div>
+                <div class="field"><label>Note / Label</label><input id="naNote" type="text" placeholder="e.g. Co-Chairman Super Admin"></div>
+                <div class="field" style="justify-content:flex-end;">
+                  <label class="checkbox-line" style="margin-bottom:8px;"><input type="checkbox" id="naReset" checked> Require password reset on activation</label>
+                </div>
+              </div>
+              <button class="btn btn-primary" type="submit">Authorize Super Admin Email</button>
+            </form>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>Current Authorized Emails</h3></div>
+            <div class="list-stack" id="adminsList"></div>
+          </div>
+        </section>
+
+        <!-- 13. ACTIVITY LOGS -->
+        <section class="panel" id="panel-logs">
+          <div class="card">
+            <div class="card-head">
+              <div><h3>Immutable Admin Activity Logs</h3><p>Append-only audit trail. Records cannot be modified or deleted by anyone.</p></div>
+              <button class="btn btn-outline btn-sm" id="refreshLogsBtn" type="button">↻ Refresh</button>
+            </div>
+            <div class="toolbar">
+              <input type="search" id="logSearch" placeholder="Search actor email, action, or details...">
+              <select id="logActionFilter"><option value="all">All Actions</option></select>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Timestamp</th>
+                    <th>Administrator</th>
+                    <th>Action</th>
+                    <th>Target</th>
+                    <th>Details</th>
+                  </tr>
+                </thead>
+                <tbody id="logsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 14. WEBSITE SETTINGS -->
+        <section class="panel" id="panel-settings">
+          <form id="settingsForm">
+            <div class="card">
+              <div class="card-head"><h3>Branding (Logo, Favicon &amp; Theme Colors)</h3></div>
+              <div class="grid-2">
+                <div class="field">
+                  <label>Website Logo (max 5MB)</label>
+                  <input id="sLogoFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
+                  <div class="progress-wrap" id="sLogoProg"><div class="progress-bar"></div></div>
+                  <div id="sLogoPreview" class="preview-box" style="display:none;"></div>
+                </div>
+                <div class="field">
+                  <label>Favicon (max 5MB)</label>
+                  <input id="sFavFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
+                  <div class="progress-wrap" id="sFavProg"><div class="progress-bar"></div></div>
+                  <div id="sFavPreview" class="preview-box" style="display:none;"></div>
+                </div>
+              </div>
+              <div class="grid-3">
+                <div class="field"><label>Primary Blue</label><input id="sColorPrimary" type="color" value="#104E7B"></div>
+                <div class="field"><label>Teal Accent</label><input id="sColorTeal" type="color" value="#389896"></div>
+                <div class="field"><label>Green Accent</label><input id="sColorGreen" type="color" value="#46A87E"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head"><h3>Contact, Footer &amp; Portal Links</h3></div>
+              <div class="grid-2">
+                <div class="field"><label>Official Email *</label><input id="sEmail" type="email" required></div>
+                <div class="field"><label>Headquarters Location *</label><input id="sLocation" type="text" required></div>
+                <div class="field"><label>Instagram Handle</label><input id="sInstaHandle" type="text"></div>
+                <div class="field"><label>Instagram URL</label><input id="sInstaUrl" type="url"></div>
+                <div class="field"><label>Official Portal Label</label><input id="sPortalLabel" type="text"></div>
+                <div class="field"><label>Official Portal URL</label><input id="sPortalUrl" type="url"></div>
+              </div>
+              <div class="field"><label>Footer Tagline</label><input id="sFooterTagline" type="text"></div>
+              <div class="grid-2">
+                <div class="field"><label>Footer Copyright</label><input id="sFooterCopy" type="text"></div>
+                <div class="field"><label>Footer Disclaimer</label><input id="sFooterDisc" type="text"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3>Navigation Menu Links</h3>
+                <button type="button" class="btn btn-outline btn-sm" id="addNavRowBtn">+ Add Menu Item</button>
+              </div>
+              <div id="navRows"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3>Extra Social Media Links</h3>
+                <button type="button" class="btn btn-outline btn-sm" id="addSocialRowBtn">+ Add Social Link</button>
+              </div>
+              <div id="socialRows"></div>
+            </div>
+
+            <button class="btn btn-primary" type="submit">Save Website Settings</button>
+          </form>
+        </section>
+
+        <!-- 15. SECURITY SETTINGS -->
+        <section class="panel" id="panel-security">
+          <div class="card">
+            <div class="card-head"><h3>Active Session</h3></div>
+            <div id="sessionInfo" style="font-size:0.88rem; color:var(--text-secondary);"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>Change Super Admin Password</h3></div>
+            <form id="secPassForm">
+              <div class="field"><label>Current Password *</label><input id="secCurr" type="password" required autocomplete="current-password"></div>
+              <div class="grid-2">
+                <div class="field"><label>New Password * (min 8 chars)</label><input id="secNew" type="password" required minlength="8" autocomplete="new-password"></div>
+                <div class="field"><label>Confirm New Password *</label><input id="secConf" type="password" required minlength="8" autocomplete="new-password"></div>
+              </div>
+              <button class="btn btn-primary" type="submit">Update Password</button>
+            </form>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>Database Backup &amp; Restore</h3></div>
+            <div class="form-row">
+              <button class="btn btn-navy" id="saExportBtn" type="button">Download JSON Backup</button>
+              <label class="btn btn-outline" style="cursor:pointer;">
+                Restore JSON Backup
+                <input id="saRestoreInput" type="file" accept="application/json,.json" style="display:none;">
+              </label>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- EDIT MEMBER MODAL -->
+  <div class="modal-backdrop" id="memberModal">
+    <div class="modal-box">
+      <h3>Edit Member Profile</h3>
+      <form id="editMemberForm">
+        <input type="hidden" id="emId">
+        <div class="field"><label>Full Name</label><input id="emName" type="text" required></div>
+        <div class="grid-2">
+          <div class="field"><label>Phone</label><input id="emPhone" type="text"></div>
+          <div class="field"><label>Department</label><input id="emDept" type="text"></div>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label>Designation</label><input id="emDesig" type="text"></div>
+          <div class="field"><label>Role</label>
+            <select id="emRole"><option value="member">Member</option><option value="admin">Admin</option></select>
+          </div>
+        </div>
+        <div class="field"><label>Status</label>
+          <select id="emStatus">
+            <option value="pending">Pending</option>
+            <option value="approved">Approved</option>
+            <option value="rejected">Rejected</option>
+            <option value="suspended">Suspended</option>
+          </select>
+        </div>
+        <div class="field"><label>Introduction</label><textarea id="emIntro"></textarea></div>
+        <div class="form-row" style="justify-content:flex-end;">
+          <button type="button" class="btn btn-outline" id="closeMemberModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="/admin.js" defer></script>
+</body>
+</html>
